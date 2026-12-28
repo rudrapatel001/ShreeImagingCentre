@@ -260,14 +260,17 @@ export function HeroSection() {
                 Call: {CLINIC_CONFIG.contact.phoneDisplay}
               </a>
 
-              <Link
-                href="/#appointment"
+              <a
+                href={`https://wa.me/${CLINIC_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+                  `Hello ${CLINIC_CONFIG.name}, I would like to book an appointment for an Ultrasound (USG) / Digital X-Ray.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white text-brand-navy font-bold text-sm sm:text-base border border-brand-navy/15 shadow-sm hover:border-brand-teal hover:bg-brand-teal/5 transition-all"
               >
                 Book via WhatsApp
                 <ArrowRight className="w-4 h-4 text-brand-teal" />
-              </Link>
-
+              </a>
               <a
                 href={CLINIC_CONFIG.contact.googleMapsQuery}
                 target="_blank"
