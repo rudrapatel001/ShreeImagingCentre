@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-navy: #243673;
+  --color-brand-navy-dark: #0f1a3d;
+  --color-brand-teal: #4c9da0;
+  --color-brand-sky: #5ca7d4;
+  --color-surface: #f8fbfc;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Subtle Precision Corner Scale (crisp 2px–6px, no bubbly curves) */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --radius-4xl: 6px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Convert pill/capsule buttons & badges to subtle 4px corners (keeps spinner & ambient blurs circular) */
+.rounded-full:not(.animate-spin):not(.blur-3xl) {
+  border-radius: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.dicom-grid {
+  background-image:
+    linear-gradient(to right, rgba(76, 157, 160, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 157, 160, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dicom-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(92, 167, 212, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(92, 167, 212, 0.1) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes scanPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-scan-pulse {
+  animation: scanPulse 3s ease-in-out infinite;
 }
