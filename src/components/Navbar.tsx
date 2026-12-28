@@ -51,9 +51,9 @@ export function Navbar() {
             <span className="block text-[9.5px] sm:text-[11.5px] font-extrabold tracking-[0.155em] leading-none text-brand-sky uppercase mt-1">
               Imaging Centre
             </span>
-            <span className="hidden sm:flex items-center gap-1.5 w-full mt-1">
+            <span className="flex items-center gap-1 sm:gap-1.5 w-full mt-1">
               <span className="h-px flex-1 bg-brand-teal/70" aria-hidden="true" />
-              <span className="text-[7px] font-semibold tracking-[0.01em] text-brand-teal whitespace-nowrap leading-none">
+              <span className="text-[6px] sm:text-[7px] font-semibold tracking-[0.01em] text-brand-teal whitespace-nowrap leading-none">
                 Precision In Imaging, Compassion In Care
               </span>
               <span className="h-px flex-1 bg-brand-teal/70" aria-hidden="true" />
